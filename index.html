@@ -18,21 +18,22 @@
         extend: {
           colors: {
             navy: {
-              DEFAULT: '#0B2545',
-              light: '#163B6B',
-              dark: '#071930',
+              DEFAULT: '#A14646',
+              light: '#873636',
+              dark: '#6E2B2B',
             },
             cream: {
-              DEFAULT: '#FAF6F0',
-              dark: '#F3ECE1',
+              DEFAULT: '#FFF8EE',
+              dark: '#FFEDCE',
             },
             beige: {
-              DEFAULT: '#E5DEC9',
-              dark: '#D4C9AC',
+              DEFAULT: '#FFEDCE',
+              dark: '#F2D3AA',
             },
-            sun: '#F7C948',
-            coral: '#F48C72',
-            mint: '#9AE0C6',
+            sun: '#FEF2A0',
+            coral: '#DA6556',
+            sunset: '#EB895B',
+            mint: '#FDB773',
           },
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
@@ -40,11 +41,11 @@
             hand: ['Caveat', 'cursive'],
           },
           boxShadow: {
-            sticker: '4px 4px 0px #0B2545',
-            'sticker-sm': '3px 3px 0px #0B2545',
-            'sticker-beige': '6px 6px 0px #E5DEC9',
-            'sticker-sun': '5px 5px 0px #F7C948',
-            soft: '0 12px 30px -10px rgba(11, 37, 69, 0.1)',
+            sticker: '4px 4px 0px #A14646',
+            'sticker-sm': '3px 3px 0px #A14646',
+            'sticker-beige': '6px 6px 0px #FFEDCE',
+            'sticker-sun': '5px 5px 0px #FEF2A0',
+            soft: '0 12px 30px -10px rgba(161, 70, 70, 0.14)',
           },
         },
       },
@@ -82,20 +83,20 @@
     }
     /* Tekstur kertas notebook lembut ala kanvas kreatif */
     .paper-bg {
-      background-color: #FAF6F0;
-      background-image: radial-gradient(rgba(11, 37, 69, 0.08) 1.2px, transparent 1.2px);
+      background-color: #FFF8EE;
+      background-image: radial-gradient(rgba(161, 70, 70, 0.10) 1.2px, transparent 1.2px);
       background-size: 24px 24px;
     }
     /* Efek selotip washi tape untuk foto Polaroid */
     .washi-tape {
       background: repeating-linear-gradient(
         45deg,
-        rgba(247, 201, 72, 0.85),
-        rgba(247, 201, 72, 0.85) 8px,
-        rgba(229, 222, 201, 0.9) 8px,
-        rgba(229, 222, 201, 0.9) 16px
+        rgba(254, 242, 160, 0.92),
+        rgba(254, 242, 160, 0.92) 8px,
+        rgba(255, 237, 206, 0.94) 8px,
+        rgba(255, 237, 206, 0.94) 16px
       );
-      box-shadow: 0 2px 6px rgba(11, 37, 69, 0.12);
+      box-shadow: 0 2px 6px rgba(161, 70, 70, 0.14);
     }
     /* Efek tombol taktil saat ditekan */
     .btn-tactile {
@@ -103,11 +104,11 @@
     }
     .btn-tactile:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px #0B2545;
+      box-shadow: 6px 6px 0px #A14646;
     }
     .btn-tactile:active {
       transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px #0B2545;
+      box-shadow: 1px 1px 0px #A14646;
     }
     /* Sembunyikan scrollbar agar marquee tools & slider foto terlihat rapi */
     .no-scrollbar::-webkit-scrollbar {
@@ -133,6 +134,42 @@
         opacity: 1;
         transform: none;
         transition: none;
+      }
+    }
+    /* Transisi Coverflow Sertifikat di Home Page */
+    .cert-coverflow-stage {
+      position: relative;
+      height: 245px;
+      touch-action: pan-y;
+    }
+    @media (min-width: 640px) {
+      .cert-coverflow-stage {
+        height: 320px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .cert-coverflow-stage {
+        height: 375px;
+      }
+    }
+    .cert-coverflow-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(300px, 76vw);
+      aspect-ratio: 10 / 7;
+      transform-origin: center center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, box-shadow 0.55s ease;
+      will-change: transform, opacity;
+    }
+    @media (min-width: 640px) {
+      .cert-coverflow-card {
+        width: min(410px, 68vw);
+      }
+    }
+    @media (min-width: 1024px) {
+      .cert-coverflow-card {
+        width: 470px;
       }
     }
   </style>
@@ -214,10 +251,10 @@
       <!-- Hero Section -->
       <div class="relative pt-8 pb-16 md:pt-12 md:pb-24 overflow-hidden">
         <!-- Dekorasi Organik Ceria -->
-        <svg class="hidden md:block absolute top-10 right-12 w-12 h-12 text-sun animate-pulse pointer-events-none" viewBox="0 0 48 48" fill="currentColor">
+        <svg class="hidden md:block absolute top-10 right-12 w-12 h-12 text-sunset animate-pulse pointer-events-none" viewBox="0 0 48 48" fill="currentColor">
           <path d="M24 2L28.5 19.5L46 24L28.5 28.5L24 46L19.5 28.5L2 24L19.5 19.5L24 2Z" />
         </svg>
-        <svg class="hidden md:block absolute bottom-24 left-8 w-9 h-9 text-coral opacity-80 pointer-events-none" viewBox="0 0 48 48" fill="currentColor">
+        <svg class="hidden md:block absolute bottom-24 left-8 w-9 h-9 text-coral opacity-85 pointer-events-none" viewBox="0 0 48 48" fill="currentColor">
           <path d="M24 4L28 20L44 24L28 28L24 44L20 28L4 24L20 20L24 4Z" />
         </svg>
 
@@ -227,13 +264,13 @@
             <div class="lg:col-span-7 space-y-6">
               <!-- Cheerful Status Sticker -->
               <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border-2 border-navy shadow-sticker-sm -rotate-1 hover:rotate-0 transition-transform">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping absolute"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 relative"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-sunset animate-ping absolute"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-sunset relative"></span>
                 <span class="text-xs sm:text-sm font-bold text-navy">Open for Internship, Projects & Fun Collabs!</span>
               </div>
 
               <div class="space-y-2">
-                <p data-i18n="heroGreeting" class="font-hand text-2xl sm:text-3xl font-bold text-navy/80">
+                <p data-i18n="heroGreeting" class="font-hand text-2xl sm:text-3xl font-bold text-coral">
                   Halo, salam kenal! Aku...
                 </p>
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-navy leading-[1.12]">
@@ -245,7 +282,7 @@
                       <path d="M3 10.5C58 3.5 162 2.5 217 9.5" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
                     </svg>
                   </span>
-                  <span class="font-hand text-3xl sm:text-4xl lg:text-5xl text-navy/75 font-bold ml-1">(Tika)</span>
+                  <span class="font-hand text-3xl sm:text-4xl lg:text-5xl text-navy/80 font-bold ml-1">(Tika)</span>
                 </h1>
               </div>
 
@@ -262,7 +299,7 @@
                 </span>
               </div>
 
-              <p data-i18n-html="heroBio" class="text-navy/85 text-base sm:text-lg leading-relaxed max-w-2xl bg-white/70 backdrop-blur-sm p-5 rounded-3xl border-2 border-beige-dark">
+              <p data-i18n-html="heroBio" class="text-navy/90 text-base sm:text-lg leading-relaxed max-w-2xl bg-white/80 backdrop-blur-sm p-5 rounded-3xl border-2 border-beige-dark">
                 Mahasiswi <strong>D4 Sistem Informasi Bisnis</strong> di Politeknik Negeri Malang yang senang berburu <em>bug</em> lewat <strong>Manual & Automation QA</strong>, merancang tampilan aplikasi yang nyaman digunakan, serta mengatur jalannya acara dan organisasi dengan rapi dan penuh semangat!
               </p>
 
@@ -294,7 +331,7 @@
                     <img
                       src="images/foto-tika.jpeg"
                       alt="Foto Profil Kartika Tri Juliana"
-                      onerror="this.onerror=null; this.src='https://placehold.co/480x540/0B2545/FAF6F0?text=Simpan+foto-tika.jpeg%0Adi+folder+images'"
+                      onerror="this.onerror=null; this.src='https://placehold.co/480x540/A14646/FFF8EE?text=Simpan+foto-tika.jpeg%0Adi+folder+images'"
                       class="w-full h-full object-cover object-top"
                     />
                   </div>
@@ -303,7 +340,7 @@
                     <div>
                       <p class="font-hand text-2xl font-bold text-navy leading-none">Hi, I'm Tika!</p>
                     </div>
-                    <span class="px-3 py-1.5 rounded-full bg-sun/90 border-2 border-navy text-navy text-xs font-extrabold rotate-3 inline-flex items-center gap-1">
+                    <span class="px-3 py-1.5 rounded-full bg-sun border-2 border-navy text-navy text-xs font-extrabold rotate-3 inline-flex items-center gap-1">
                       <i data-lucide="map-pin" class="w-3.5 h-3.5 text-coral"></i>
                       Malang, Indonesia
                     </span>
@@ -322,19 +359,19 @@
           <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 mt-16 md:mt-20">
             <div class="reveal-on-scroll bg-navy text-cream p-6 rounded-3xl border-2 border-navy shadow-sticker-beige hover:-translate-y-1 transition-transform" style="transition-delay: 0ms;">
               <p class="text-3xl sm:text-4xl font-serif font-bold text-sun">9+</p>
-              <p class="text-xs sm:text-sm font-semibold text-cream/90 mt-2">QA, UI/UX & Dev Projects</p>
+              <p class="text-xs sm:text-sm font-semibold text-cream/95 mt-2">QA, UI/UX & Dev Projects</p>
             </div>
             <div class="reveal-on-scroll bg-white p-6 rounded-3xl border-2 border-navy shadow-sticker-sm hover:-translate-y-1 transition-transform" style="transition-delay: 80ms;">
               <p class="text-3xl sm:text-4xl font-serif font-bold text-navy">8+</p>
-              <p class="text-xs sm:text-sm font-semibold text-navy/75 mt-2">Organization & Committees</p>
+              <p class="text-xs sm:text-sm font-semibold text-navy/85 mt-2">Organization & Committees</p>
             </div>
             <div class="reveal-on-scroll bg-beige p-6 rounded-3xl border-2 border-navy shadow-sticker-sm hover:-translate-y-1 transition-transform" style="transition-delay: 160ms;">
               <p class="text-3xl sm:text-4xl font-serif font-bold text-navy">3+</p>
-              <p class="text-xs sm:text-sm font-semibold text-navy/80 mt-2">National Competitions</p>
+              <p class="text-xs sm:text-sm font-semibold text-navy/85 mt-2">National Competitions</p>
             </div>
-            <div class="reveal-on-scroll bg-sun/85 p-6 rounded-3xl border-2 border-navy shadow-sticker-sm hover:-translate-y-1 transition-transform" style="transition-delay: 240ms;">
+            <div class="reveal-on-scroll bg-sun p-6 rounded-3xl border-2 border-navy shadow-sticker-sm hover:-translate-y-1 transition-transform" style="transition-delay: 240ms;">
               <p class="text-3xl sm:text-4xl font-serif font-bold text-navy">14+</p>
-              <p class="text-xs sm:text-sm font-bold text-navy/85 mt-2">Verified Certificates</p>
+              <p class="text-xs sm:text-sm font-bold text-navy/90 mt-2">Verified Certificates</p>
             </div>
           </div>
         </div>
@@ -356,37 +393,73 @@
                   <img
                     src="images/logo-polinema.png"
                     alt="Logo Politeknik Negeri Malang"
-                    onerror="this.onerror=null; this.src='https://placehold.co/120x120/0B2545/FAF6F0?text=Polinema'"
+                    onerror="this.onerror=null; this.src='https://placehold.co/120x120/A14646/FFF8EE?text=Polinema'"
                     class="w-full h-full object-contain"
                   />
                 </div>
                 <span class="px-4 py-1.5 rounded-full bg-sun border-2 border-navy text-navy text-xs font-extrabold">2023 – Present</span>
               </div>
               <h3 class="text-xl sm:text-2xl font-serif font-bold text-navy mt-5">Politeknik Negeri Malang</h3>
-              <p data-i18n="eduPolinemaMajor" class="text-base font-bold text-navy/80 mt-1">D4 Sistem Informasi Bisnis</p>
-              <p data-i18n="eduPolinemaDesc" class="text-sm text-navy/75 mt-3 leading-relaxed">
+              <p data-i18n="eduPolinemaMajor" class="text-base font-bold text-coral mt-1">D4 Sistem Informasi Bisnis</p>
+              <p data-i18n="eduPolinemaDesc" class="text-sm text-navy/85 mt-3 leading-relaxed">
                 Mendalami rekayasa perangkat lunak, pengujian kualitas sistem (QA), desain UI/UX, sekaligus aktif memimpin organisasi HMTI dan berkompetisi di tingkat nasional.
               </p>
             </div>
 
             <!-- SMAN 6 Malang -->
-            <div class="reveal-on-scroll group bg-beige/45 p-7 rounded-[2rem] border-2 border-navy shadow-sticker hover:-translate-y-1 transition-all" style="transition-delay: 80ms;">
+            <div class="reveal-on-scroll group bg-beige/70 p-7 rounded-[2rem] border-2 border-navy shadow-sticker hover:-translate-y-1 transition-all" style="transition-delay: 80ms;">
               <div class="flex items-start justify-between gap-4">
                 <div class="w-16 h-16 rounded-2xl bg-white p-1.5 border-2 border-navy flex items-center justify-center shrink-0 overflow-hidden group-hover:-rotate-6 transition-transform">
                   <img
                     src="images/logo-sman6.jpg"
                     alt="Logo SMA Negeri 6 Malang"
-                    onerror="this.onerror=null; this.src='https://placehold.co/120x120/0B2545/FAF6F0?text=SMAN+6'"
+                    onerror="this.onerror=null; this.src='https://placehold.co/120x120/A14646/FFF8EE?text=SMAN+6'"
                     class="w-full h-full object-contain"
                   />
                 </div>
                 <span class="px-4 py-1.5 rounded-full bg-white border-2 border-navy text-navy text-xs font-extrabold">2020 – 2023</span>
               </div>
               <h3 class="text-xl sm:text-2xl font-serif font-bold text-navy mt-5">SMA Negeri 6 Malang</h3>
-              <p data-i18n="eduSmanMajor" class="text-base font-bold text-navy/80 mt-1">Pendidikan Menengah Atas</p>
-              <p data-i18n="eduSmanDesc" class="text-sm text-navy/75 mt-3 leading-relaxed">
+              <p data-i18n="eduSmanMajor" class="text-base font-bold text-coral mt-1">Pendidikan Menengah Atas</p>
+              <p data-i18n="eduSmanDesc" class="text-sm text-navy/85 mt-3 leading-relaxed">
                 Tempat mengasah dasar berpikir logis, komunikasi publik, manajemen waktu, dan kerja sama tim sejak masa sekolah.
               </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certificates Coverflow Section -->
+      <div class="py-16 md:py-20 border-b-2 border-navy overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="reveal-on-scroll text-center max-w-2xl mx-auto mb-10">
+            <span data-i18n="homeCertEyebrow" class="font-hand text-3xl sm:text-4xl font-bold text-coral">My Verified Credentials</span>
+            <h2 data-i18n="homeCertTitle" class="text-4xl sm:text-5xl font-serif font-bold text-navy mt-1">Sertifikasi</h2>
+          </div>
+
+          <!-- Area Coverflow + Tombol Panah Kiri/Kanan (Stay tanpa efek) -->
+          <div class="reveal-on-scroll relative">
+            <button type="button" onclick="moveHomeCert(-1)" aria-label="Sertifikat sebelumnya" class="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-navy text-navy flex items-center justify-center shadow-sticker-sm focus:outline-none">
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+
+            <div id="home-cert-stage" class="cert-coverflow-stage mx-auto overflow-visible cursor-grab active:cursor-grabbing select-none">
+              <!-- Kartu sertifikat di-render oleh JavaScript -->
+            </div>
+
+            <button type="button" onclick="moveHomeCert(1)" aria-label="Sertifikat berikutnya" class="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-navy text-navy flex items-center justify-center shadow-sticker-sm focus:outline-none">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <!-- Counter & Progress Bar Bawah -->
+          <div class="reveal-on-scroll mt-8 flex flex-col items-center">
+            <div class="flex items-center justify-center gap-2.5 text-xs sm:text-sm font-extrabold tracking-wide text-center px-4">
+              <span id="home-cert-counter" class="text-coral">01 / 14</span>
+              <span id="home-cert-label" class="text-navy uppercase"></span>
+            </div>
+            <div class="w-full max-w-md h-1.5 bg-navy/15 rounded-full overflow-hidden mt-3">
+              <div id="home-cert-progress" class="h-full bg-sunset rounded-full transition-all duration-500 ease-out" style="width: 7%;"></div>
             </div>
           </div>
         </div>
@@ -396,7 +469,7 @@
       <div class="py-16 md:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="reveal-on-scroll text-center max-w-2xl mx-auto mb-12">
-            <span class="font-hand text-3xl sm:text-4xl font-bold text-navy/75">What's in my toolkit?</span>
+            <span class="font-hand text-3xl sm:text-4xl font-bold text-sunset">What's in my toolkit?</span>
             <h2 class="text-4xl sm:text-5xl font-serif font-bold text-navy mt-1">Skills & Tools</h2>
           </div>
 
@@ -409,15 +482,15 @@
                   <i data-lucide="cpu" class="w-6 h-6"></i>
                 </div>
                 <h3 class="text-2xl font-serif font-bold mb-2">Hard Skills</h3>
-                <p data-i18n="hardSkillsDesc" class="text-sm text-cream/75 mb-6">Keahlian inti yang jadi andalan di setiap proyek dan kegiatan.</p>
+                <p data-i18n="hardSkillsDesc" class="text-sm text-cream/85 mb-6">Keahlian inti yang jadi andalan di setiap proyek dan kegiatan.</p>
                 <div class="space-y-3">
-                  <div class="flex items-center gap-3 bg-white/10 border border-white/15 px-4 py-3.5 rounded-2xl">
+                  <div class="flex items-center gap-3 bg-white/10 border border-white/20 px-4 py-3.5 rounded-2xl">
                     <span class="font-semibold text-sm">Quality Assurance (Manual & Automation)</span>
                   </div>
-                  <div class="flex items-center gap-3 bg-white/10 border border-white/15 px-4 py-3.5 rounded-2xl">
+                  <div class="flex items-center gap-3 bg-white/10 border border-white/20 px-4 py-3.5 rounded-2xl">
                     <span class="font-semibold text-sm">UI/UX Design & Prototyping</span>
                   </div>
-                  <div class="flex items-center gap-3 bg-white/10 border border-white/15 px-4 py-3.5 rounded-2xl">
+                  <div class="flex items-center gap-3 bg-white/10 border border-white/20 px-4 py-3.5 rounded-2xl">
                     <span class="font-semibold text-sm">Event Management & Supervision</span>
                   </div>
                 </div>
@@ -427,17 +500,17 @@
             <!-- Soft Skills -->
             <div class="reveal-on-scroll bg-white border-2 border-navy p-8 rounded-[2rem] shadow-sticker flex flex-col justify-between" style="transition-delay: 80ms;">
               <div>
-                <div class="w-12 h-12 rounded-2xl bg-coral text-navy border-2 border-navy flex items-center justify-center mb-5 rotate-3">
+                <div class="w-12 h-12 rounded-2xl bg-coral text-white border-2 border-navy flex items-center justify-center mb-5 rotate-3">
                   <i data-lucide="heart-handshake" class="w-6 h-6"></i>
                 </div>
                 <h3 class="text-2xl font-serif font-bold text-navy mb-2">Soft Skills</h3>
-                <p data-i18n="softSkillsDesc" class="text-sm text-navy/70 mb-6">Cara aku berkolaborasi dan membawa energi positif di dalam tim.</p>
+                <p data-i18n="softSkillsDesc" class="text-sm text-navy/80 mb-6">Cara aku berkolaborasi dan membawa energi positif di dalam tim.</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div class="bg-cream border-2 border-navy px-4 py-3.5 rounded-2xl flex items-center gap-2.5 hover:bg-sun/40 transition-colors">
+                  <div class="bg-cream border-2 border-navy px-4 py-3.5 rounded-2xl flex items-center gap-2.5 hover:bg-sun/70 transition-colors">
                     <i data-lucide="mic" class="w-4 h-4 text-navy shrink-0"></i>
                     <span class="text-sm font-bold text-navy">Public Speaking</span>
                   </div>
-                  <div class="bg-cream border-2 border-navy px-4 py-3.5 rounded-2xl flex items-center gap-2.5 hover:bg-mint/50 transition-colors">
+                  <div class="bg-cream border-2 border-navy px-4 py-3.5 rounded-2xl flex items-center gap-2.5 hover:bg-mint/60 transition-colors">
                     <i data-lucide="lightbulb" class="w-4 h-4 text-navy shrink-0"></i>
                     <span class="text-sm font-bold text-navy">Problem Solving</span>
                   </div>
@@ -445,7 +518,7 @@
                     <i data-lucide="refresh-cw" class="w-4 h-4 text-navy shrink-0"></i>
                     <span class="text-sm font-bold text-navy">Adaptability</span>
                   </div>
-                  <div class="bg-cream border-2 border-navy px-4 py-3.5 rounded-2xl flex items-center gap-2.5 hover:bg-coral/35 transition-colors">
+                  <div class="bg-cream border-2 border-navy px-4 py-3.5 rounded-2xl flex items-center gap-2.5 hover:bg-sunset/35 transition-colors">
                     <i data-lucide="users" class="w-4 h-4 text-navy shrink-0"></i>
                     <span class="text-sm font-bold text-navy">Teamwork</span>
                   </div>
@@ -473,12 +546,12 @@
       <!-- Cheerful Rounded Banner -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div class="bg-navy text-cream rounded-[2.25rem] border-2 border-navy shadow-sticker-beige p-8 sm:p-12 relative overflow-hidden">
-          <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-sun/20 blur-xl pointer-events-none"></div>
+          <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-sun/25 blur-xl pointer-events-none"></div>
           <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-sun text-navy text-xs font-extrabold uppercase tracking-wider mb-4">
             Portfolio Showcase
           </span>
           <h1 class="text-3xl sm:text-5xl font-serif font-bold">Projects & Experience</h1>
-          <p data-i18n="projectsBannerDesc" class="text-cream/85 mt-3 max-w-2xl text-sm sm:text-base">
+          <p data-i18n="projectsBannerDesc" class="text-cream/90 mt-3 max-w-2xl text-sm sm:text-base">
             Kumpulan proyek pengujian perangkat lunak (Manual & Automation QA), perancangan antarmuka (UI/UX), serta pengembangan aplikasi web dan mobile.
           </p>
         </div>
@@ -535,12 +608,12 @@
       <!-- Cheerful Rounded Banner -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div class="bg-navy text-cream rounded-[2.25rem] border-2 border-navy shadow-sticker-beige p-8 sm:p-12 relative overflow-hidden">
-          <div class="absolute -right-8 -bottom-10 w-44 h-44 rounded-full bg-mint/20 blur-xl pointer-events-none"></div>
+          <div class="absolute -right-8 -bottom-10 w-44 h-44 rounded-full bg-mint/30 blur-xl pointer-events-none"></div>
           <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-mint text-navy text-xs font-extrabold uppercase tracking-wider mb-4">
             Leadership & Event Management
           </span>
           <h1 class="text-3xl sm:text-5xl font-serif font-bold">Organization & Committees</h1>
-          <p data-i18n="orgBannerDesc" class="text-cream/85 mt-3 max-w-2xl text-sm sm:text-base">
+          <p data-i18n="orgBannerDesc" class="text-cream/90 mt-3 max-w-2xl text-sm sm:text-base">
             Pengalaman kepemimpinan, supervisi, kesekretariatan, humas, serta manajemen acara dalam berbagai program kerja dan kepanitiaan kampus.
           </p>
         </div>
@@ -572,12 +645,12 @@
       <!-- Cheerful Rounded Banner -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div class="bg-navy text-cream rounded-[2.25rem] border-2 border-navy shadow-sticker-beige p-8 sm:p-12 relative overflow-hidden">
-          <div class="absolute -right-8 -top-10 w-44 h-44 rounded-full bg-coral/25 blur-xl pointer-events-none"></div>
-          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-coral text-navy text-xs font-extrabold uppercase tracking-wider mb-4">
+          <div class="absolute -right-8 -top-10 w-44 h-44 rounded-full bg-sunset/30 blur-xl pointer-events-none"></div>
+          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-sunset text-white text-xs font-extrabold uppercase tracking-wider mb-4">
             Achievements & Awards
           </span>
           <h1 class="text-3xl sm:text-5xl font-serif font-bold">Competitions & Awards</h1>
-          <p data-i18n="compBannerDesc" class="text-cream/85 mt-3 max-w-2xl text-sm sm:text-base">
+          <p data-i18n="compBannerDesc" class="text-cream/90 mt-3 max-w-2xl text-sm sm:text-base">
             Sorotan prestasi kompetisi tingkat nasional, karya inovasi berbasis teknologi, serta prototipe UI/UX yang telah dikembangkan.
           </p>
         </div>
@@ -609,12 +682,12 @@
       <!-- Cheerful Rounded Banner -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div class="bg-navy text-cream rounded-[2.25rem] border-2 border-navy shadow-sticker-beige p-8 sm:p-12 relative overflow-hidden">
-          <div class="absolute -right-8 -bottom-8 w-44 h-44 rounded-full bg-sun/20 blur-xl pointer-events-none"></div>
+          <div class="absolute -right-8 -bottom-8 w-44 h-44 rounded-full bg-sun/25 blur-xl pointer-events-none"></div>
           <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-beige text-navy text-xs font-extrabold uppercase tracking-wider mb-4">
             Credentials & Licenses
           </span>
           <h1 class="text-3xl sm:text-5xl font-serif font-bold">Certificates Gallery</h1>
-          <p data-i18n="certBannerDesc" class="text-cream/85 mt-3 max-w-2xl text-sm sm:text-base">
+          <p data-i18n="certBannerDesc" class="text-cream/90 mt-3 max-w-2xl text-sm sm:text-base">
             Galeri sertifikasi kompetensi, pencapaian lomba, serta kontribusi organisasi yang dikelompokkan rapi agar mudah diperbarui.
           </p>
         </div>
@@ -653,7 +726,7 @@
             Get In Touch
           </span>
           <h1 class="text-3xl sm:text-5xl font-serif font-bold">Let's Work Together!</h1>
-          <p data-i18n="contactBannerDesc" class="text-cream/85 mt-3 max-w-2xl text-sm sm:text-base">
+          <p data-i18n="contactBannerDesc" class="text-cream/90 mt-3 max-w-2xl text-sm sm:text-base">
             Punya ide seru buat proyek QA Testing, UI/UX Design, Pengembangan Aplikasi, atau Event Management? Kirim pesan langsung di bawah ini ya!
           </p>
         </div>
@@ -670,7 +743,7 @@
                   <i data-lucide="mail" class="w-5 h-5"></i>
                 </div>
                 <div class="min-w-0 flex-1">
-                  <p data-i18n="officialEmail" class="text-xs font-extrabold uppercase tracking-wider text-navy/60">Email Resmi</p>
+                  <p data-i18n="officialEmail" class="text-xs font-extrabold uppercase tracking-wider text-coral">Email Resmi</p>
                   <p class="text-base font-bold text-navy truncate">Kartikatranaa@gmail.com</p>
                 </div>
               </div>
@@ -686,7 +759,7 @@
 
             <!-- LinkedIn & Instagram -->
             <div class="reveal-on-scroll grid grid-cols-1 sm:grid-cols-2 gap-4" style="transition-delay: 80ms;">
-              <a href="https://www.linkedin.com/in/kartika-tri-juliana/" target="_blank" rel="noopener noreferrer" class="group bg-white border-2 border-navy hover:bg-mint/30 p-5 rounded-[1.75rem] shadow-sticker-sm transition-all flex flex-col justify-between">
+              <a href="https://www.linkedin.com/in/kartika-tri-juliana/" target="_blank" rel="noopener noreferrer" class="group bg-white border-2 border-navy hover:bg-mint/35 p-5 rounded-[1.75rem] shadow-sticker-sm transition-all flex flex-col justify-between">
                 <div class="w-10 h-10 rounded-xl bg-white border-2 border-navy flex items-center justify-center group-hover:-rotate-6 transition-transform">
                   <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" aria-hidden="true">
                     <rect width="24" height="24" rx="5" fill="#0A66C2"/>
@@ -694,7 +767,7 @@
                   </svg>
                 </div>
                 <div class="mt-4">
-                  <p class="text-xs font-extrabold uppercase tracking-wider text-navy/60">LinkedIn</p>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-coral">LinkedIn</p>
                   <p class="text-sm font-bold text-navy mt-0.5 flex items-center gap-1">
                     Kartika Tri Juliana
                     <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
@@ -702,7 +775,7 @@
                 </div>
               </a>
 
-              <a href="https://www.instagram.com/kartikatr.anaa_/" target="_blank" rel="noopener noreferrer" class="group bg-white border-2 border-navy hover:bg-coral/25 p-5 rounded-[1.75rem] shadow-sticker-sm transition-all flex flex-col justify-between">
+              <a href="https://www.instagram.com/kartikatr.anaa_/" target="_blank" rel="noopener noreferrer" class="group bg-white border-2 border-navy hover:bg-sunset/25 p-5 rounded-[1.75rem] shadow-sticker-sm transition-all flex flex-col justify-between">
                 <div class="w-10 h-10 rounded-xl bg-white border-2 border-navy flex items-center justify-center group-hover:rotate-6 transition-transform">
                   <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" aria-hidden="true">
                     <defs>
@@ -718,7 +791,7 @@
                   </svg>
                 </div>
                 <div class="mt-4">
-                  <p class="text-xs font-extrabold uppercase tracking-wider text-navy/60">Instagram</p>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-coral">Instagram</p>
                   <p class="text-sm font-bold text-navy mt-0.5 flex items-center gap-1">
                     @kartikatr.anaa_
                     <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
@@ -732,11 +805,11 @@
               <h3 data-i18n="servicesTitle" class="font-serif text-lg font-bold text-navy flex items-center gap-2">
                 Layanan & Kolaborasi
               </h3>
-              <ul class="mt-3 space-y-2.5 text-sm font-medium text-navy/85">
-                <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-navy"></span> Manual & Automation QA Testing</li>
-                <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-navy"></span> UI/UX Research, Wireframing & Figma Prototyping</li>
-                <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-navy"></span> Front-End Web & Flutter App Collaboration</li>
-                <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-navy"></span> Event Management & Public Relations</li>
+              <ul class="mt-3 space-y-2.5 text-sm font-medium text-navy/90">
+                <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-coral"></span> Manual & Automation QA Testing</li>
+                <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-coral"></span> UI/UX Research, Wireframing & Figma Prototyping</li>
+                <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-coral"></span> Front-End Web & Flutter App Collaboration</li>
+                <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-coral"></span> Event Management & Public Relations</li>
               </ul>
             </div>
           </div>
@@ -744,17 +817,17 @@
           <!-- Contact Form -->
           <div class="reveal-on-scroll lg:col-span-7 bg-white border-2 border-navy p-6 sm:p-8 rounded-[2rem] shadow-sticker" style="transition-delay: 100ms;">
             <h2 data-i18n="formTitle" class="text-2xl sm:text-3xl font-serif font-bold text-navy">Kirim Pesan Langsung</h2>
-            <p data-i18n="formSubtitle" class="text-sm text-navy/70 mt-1 mb-6">Isi formulir singkat di bawah ini, nanti aku balas lewat email secepatnya!</p>
+            <p data-i18n="formSubtitle" class="text-sm text-navy/80 mt-1 mb-6">Isi formulir singkat di bawah ini, nanti aku balas lewat email secepatnya!</p>
 
             <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label for="sender-name" data-i18n="formNameLabel" class="block text-xs font-extrabold uppercase tracking-wider text-navy mb-2">Nama Lengkap</label>
-                  <input id="sender-name" name="name" type="text" required data-i18n-placeholder="formNamePlaceholder" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-2xl bg-cream border-2 border-navy/25 text-navy placeholder:text-navy/40 focus:outline-none focus:border-navy text-sm font-medium" />
+                  <input id="sender-name" name="name" type="text" required data-i18n-placeholder="formNamePlaceholder" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-2xl bg-cream border-2 border-navy/25 text-navy placeholder:text-navy/45 focus:outline-none focus:border-navy text-sm font-medium" />
                 </div>
                 <div>
                   <label for="sender-email" data-i18n="formEmailLabel" class="block text-xs font-extrabold uppercase tracking-wider text-navy mb-2">Alamat Email</label>
-                  <input id="sender-email" name="email" type="email" required data-i18n-placeholder="formEmailPlaceholder" placeholder="nama@perusahaan.com" class="w-full px-4 py-3 rounded-2xl bg-cream border-2 border-navy/25 text-navy placeholder:text-navy/40 focus:outline-none focus:border-navy text-sm font-medium" />
+                  <input id="sender-email" name="email" type="email" required data-i18n-placeholder="formEmailPlaceholder" placeholder="nama@perusahaan.com" class="w-full px-4 py-3 rounded-2xl bg-cream border-2 border-navy/25 text-navy placeholder:text-navy/45 focus:outline-none focus:border-navy text-sm font-medium" />
                 </div>
               </div>
 
@@ -771,7 +844,7 @@
 
               <div>
                 <label for="sender-message" data-i18n="formMsgLabel" class="block text-xs font-extrabold uppercase tracking-wider text-navy mb-2">Pesan Anda</label>
-                <textarea id="sender-message" name="message" rows="4" required data-i18n-placeholder="formMsgPlaceholder" placeholder="Ceritakan singkat mengenai proyek, kebutuhan, atau jadwal diskusi..." class="w-full px-4 py-3 rounded-2xl bg-cream border-2 border-navy/25 text-navy placeholder:text-navy/40 focus:outline-none focus:border-navy text-sm font-medium resize-none"></textarea>
+                <textarea id="sender-message" name="message" rows="4" required data-i18n-placeholder="formMsgPlaceholder" placeholder="Ceritakan singkat mengenai proyek, kebutuhan, atau jadwal diskusi..." class="w-full px-4 py-3 rounded-2xl bg-cream border-2 border-navy/25 text-navy placeholder:text-navy/45 focus:outline-none focus:border-navy text-sm font-medium resize-none"></textarea>
               </div>
 
               <button id="contact-submit-btn" type="submit" class="btn-tactile w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-navy text-cream border-2 border-navy px-8 py-3.5 rounded-full text-sm font-bold shadow-sticker-sm disabled:opacity-60 disabled:cursor-not-allowed">
@@ -797,11 +870,11 @@
 
     <div class="bg-navy text-cream">
       <div class="reveal-on-scroll max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center pb-10 border-b border-white/15">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center pb-10 border-b border-white/20">
           <div class="md:col-span-7 space-y-3">
             <span class="font-hand text-2xl font-bold text-sun">Ready to create something cool?</span>
             <h2 class="text-3xl sm:text-4xl font-serif font-bold">Let's Work Together</h2>
-            <p data-i18n="footerDesc" class="text-cream/80 text-sm sm:text-base max-w-xl">
+            <p data-i18n="footerDesc" class="text-cream/90 text-sm sm:text-base max-w-xl">
               Siap membantu meningkatkan kualitas produk digital Anda melalui QA Testing yang teliti, desain UI/UX yang ramah pengguna, maupun manajemen acara yang berkesan.
             </p>
           </div>
@@ -810,14 +883,14 @@
               <i data-lucide="mail" class="w-4 h-4"></i>
               <span>Kartikatranaa@gmail.com</span>
             </a>
-            <button onclick="copyEmail()" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-cream border-2 border-white/25 px-4 py-3 rounded-full text-sm font-bold transition-all">
+            <button onclick="copyEmail()" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-cream border-2 border-white/30 px-4 py-3 rounded-full text-sm font-bold transition-all">
               <i data-lucide="copy" class="w-4 h-4"></i>
               <span data-i18n="copyBtn">Salin</span>
             </button>
           </div>
         </div>
 
-        <div class="pt-8 flex items-center justify-center text-sm text-cream/75 text-center">
+        <div class="pt-8 flex items-center justify-center text-sm text-cream/85 text-center">
           <p>&copy; 2026 Kartika Tri Juliana</p>
         </div>
       </div>
@@ -825,12 +898,22 @@
   </footer>
 
   <!-- ==================== DETAIL / PREVIEW MODAL ==================== -->
-  <div id="detail-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-navy/75 backdrop-blur-sm" onclick="closeModalOnBackdrop(event)">
+  <div id="detail-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-navy-dark/75 backdrop-blur-sm" onclick="closeModalOnBackdrop(event)">
     <div class="bg-cream border-2 border-navy rounded-[2rem] max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-sticker relative animate-[popSlideIn_0.25s_ease-out]">
-      <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-sun border-2 border-navy text-navy hover:bg-coral flex items-center justify-center transition-colors shadow-sticker-sm" aria-label="Tutup">
+      <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-sun border-2 border-navy text-navy hover:bg-coral hover:text-white flex items-center justify-center transition-colors shadow-sticker-sm" aria-label="Tutup">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
       <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CERTIFICATE IMAGE-ONLY LIGHTBOX (HOME PAGE) ==================== -->
+  <div id="cert-image-modal" class="fixed inset-0 z-[65] hidden items-center justify-center p-4 bg-navy-dark/85 backdrop-blur-sm" onclick="closeCertImageModalOnBackdrop(event)">
+    <div class="relative max-w-4xl w-full flex items-center justify-center animate-[popSlideIn_0.25s_ease-out]">
+      <button type="button" onclick="closeCertImageModal()" class="absolute -top-3 -right-3 sm:top-3 sm:right-3 z-10 w-10 h-10 rounded-full bg-sun border-2 border-navy text-navy hover:bg-coral hover:text-white flex items-center justify-center transition-colors shadow-sticker-sm" aria-label="Tutup">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <img id="cert-image-modal-img" src="" alt="Sertifikat" class="max-w-full max-h-[86vh] w-auto h-auto object-contain rounded-2xl border-2 border-navy shadow-2xl bg-white" />
     </div>
   </div>
 
@@ -1338,6 +1421,10 @@
     let currentCertFilter = 'all';
     let currentProjectSlideIndex = 0;
     let currentProjectSlideTotal = 1;
+    let homeCertIndex = 0;
+    let homeCertPointerMoved = false;
+    let homeCertAutoplayTimer = null;
+    let homeCertPaused = false;
 
     /**
 - Kamus Multi Bahasa (Indonesia & English)
@@ -1350,6 +1437,9 @@
         eduPolinemaDesc: 'Mendalami rekayasa perangkat lunak, pengujian kualitas sistem (QA), desain UI/UX, sekaligus aktif memimpin organisasi HMTI dan berkompetisi di tingkat nasional.',
         eduSmanMajor: 'Pendidikan Menengah Atas',
         eduSmanDesc: 'Tempat mengasah dasar berpikir logis, komunikasi publik, manajemen waktu, dan kerja sama tim sejak masa sekolah.',
+        homeCertEyebrow: 'My Verified Credentials',
+        homeCertTitle: 'Sertifikasi',
+        homeCertDesc: 'Sertifikat kompetensi, kompetisi, dan organisasi. Seret, geser, atau pakai panah; klik sertifikat tengah untuk memperbesar.',
         hardSkillsDesc: 'Keahlian inti yang jadi andalan di setiap proyek dan kegiatan.',
         softSkillsDesc: 'Cara aku berkolaborasi dan membawa energi positif di dalam tim.',
         projectsBannerDesc: 'Kumpulan proyek pengujian perangkat lunak (Manual & Automation QA), perancangan antarmuka (UI/UX), serta pengembangan aplikasi web dan mobile.',
@@ -1401,6 +1491,9 @@
         eduPolinemaDesc: 'Focused on software engineering, quality assurance (QA), and UI/UX design, while actively leading HMTI organization and competing at the national level.',
         eduSmanMajor: 'Senior High School',
         eduSmanDesc: 'Built strong foundations in logical thinking, public speaking, time management, and teamwork since high school.',
+        homeCertEyebrow: 'My Verified Credentials',
+        homeCertTitle: 'Certifications',
+        homeCertDesc: 'Competency, competition, and organization certificates. Drag, swipe, or use arrows; click the center certificate to enlarge.',
         hardSkillsDesc: 'Core technical skills I rely on across every project and initiative.',
         softSkillsDesc: 'How I collaborate and bring positive energy into every team.',
         projectsBannerDesc: 'A curated showcase of software testing (Manual & Automation QA), UI/UX design, and web & mobile application development projects.',
@@ -1612,6 +1705,7 @@
       renderOrganizations();
       renderCompetitions();
       renderCertificates();
+      updateHomeCertCoverflow();
     }
 
     function getLocalizedProject(project) {
@@ -1642,7 +1736,7 @@
     function getImageFallbackUrl(imagePath, width = 800, height = 500) {
       const fileName = imagePath.replace(/^images\//, '');
       const text = encodeURIComponent(`Simpan ${fileName}\ndi folder images`);
-      return `https://placehold.co/${width}x${height}/0B2545/FAF6F0?text=${text}`;
+      return `https://placehold.co/${width}x${height}/A14646/FFF8EE?text=${text}`;
     }
 
     /**
@@ -1749,9 +1843,9 @@
         : PORTFOLIO_DATA.projects.filter((p) => p.category === currentProjectFilter);
 
       const groups = [
-        { key: 'magang', title: t('groupMagangTitle'), badge: 'bg-coral', subtitle: t('groupMagangSub') },
-        { key: 'qa', title: t('groupQaTitle'), badge: 'bg-sun', subtitle: t('groupQaSub') },
-        { key: 'uiux-dev', title: t('groupUiuxTitle'), badge: 'bg-mint', subtitle: t('groupUiuxSub') }
+        { key: 'magang', title: t('groupMagangTitle'), badge: 'bg-coral', badgeText: 'text-white', subtitle: t('groupMagangSub') },
+        { key: 'qa', title: t('groupQaTitle'), badge: 'bg-sun', badgeText: 'text-navy', subtitle: t('groupQaSub') },
+        { key: 'uiux-dev', title: t('groupUiuxTitle'), badge: 'bg-mint', badgeText: 'text-navy', subtitle: t('groupUiuxSub') }
       ];
 
       let html = '';
@@ -1782,7 +1876,7 @@
                     <div>
                       <p class="text-xs font-extrabold uppercase tracking-wider text-coral">${project.role}</p>
                       <h3 class="text-xl sm:text-2xl font-serif font-bold text-navy mt-1">${project.title}</h3>
-                      <p class="text-sm text-navy/80 mt-3 leading-relaxed">${project.description}</p>
+                      <p class="text-sm text-navy/85 mt-3 leading-relaxed">${project.description}</p>
 
                       <!-- Tech Tags -->
                       <div class="flex flex-wrap gap-2 mt-4">
@@ -1823,10 +1917,10 @@
                     <div class="flex-1">
                       <div class="flex flex-wrap items-center gap-2 mb-2">
                         <span class="px-3 py-1 rounded-full bg-navy text-cream text-xs font-bold">${project.period}</span>
-                        <span class="px-3 py-1 rounded-full ${group.badge} border-2 border-navy text-navy text-xs font-extrabold">${project.role}</span>
+                        <span class="px-3 py-1 rounded-full ${group.badge} border-2 border-navy ${group.badgeText} text-xs font-extrabold">${project.role}</span>
                       </div>
                       <h3 class="text-xl sm:text-2xl font-serif font-bold text-navy">${project.title}</h3>
-                      <p class="text-sm text-navy/80 mt-2 leading-relaxed">${project.description}</p>
+                      <p class="text-sm text-navy/85 mt-2 leading-relaxed">${project.description}</p>
 
                       <!-- Tech Tags -->
                       <div class="flex flex-wrap gap-2 mt-4">
@@ -1858,9 +1952,9 @@
             <div class="reveal-on-scroll flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-3 border-b-2 border-dashed border-navy/25 gap-2">
               <div>
                 <h2 class="text-2xl sm:text-3xl font-serif font-bold text-navy">${group.title}</h2>
-                <p class="text-sm text-navy/75 mt-1">${group.subtitle}</p>
+                <p class="text-sm text-navy/80 mt-1">${group.subtitle}</p>
               </div>
-              <span class="text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full ${group.badge} border-2 border-navy text-navy w-fit shadow-sticker-sm">${items.length} ${t('projectCountSuffix')}</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full ${group.badge} border-2 border-navy ${group.badgeText} w-fit shadow-sticker-sm">${items.length} ${t('projectCountSuffix')}</span>
             </div>
 
             ${itemsMarkup}
@@ -1922,7 +2016,7 @@
                       ${org.role}
                     </span>
                     <h3 class="text-xl font-serif font-bold text-navy">${org.name}</h3>
-                    <p class="text-sm text-navy/80 mt-2.5 leading-relaxed">${org.description}</p>
+                    <p class="text-sm text-navy/85 mt-2.5 leading-relaxed">${org.description}</p>
                   </div>
                   <div class="mt-5 pt-4 border-t-2 border-dashed border-beige-dark">
                     <button onclick="openOrganizationModal(${idx})" class="btn-tactile inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-navy text-cream border-2 border-navy text-xs sm:text-sm font-bold shadow-sticker-sm">
@@ -1954,7 +2048,7 @@
                       <span class="px-3 py-1 rounded-full bg-mint border-2 border-navy text-navy text-xs font-extrabold">${org.role}</span>
                     </div>
                     <h3 class="text-xl sm:text-2xl font-serif font-bold text-navy">${org.name}</h3>
-                    <p class="text-sm text-navy/80 mt-2 leading-relaxed">${org.description}</p>
+                    <p class="text-sm text-navy/85 mt-2 leading-relaxed">${org.description}</p>
                     <div class="mt-5 pt-4 border-t-2 border-dashed border-beige-dark">
                       <button onclick="openOrganizationModal(${idx})" class="btn-tactile inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-navy text-cream border-2 border-navy text-xs sm:text-sm font-bold shadow-sticker-sm">
                         <i data-lucide="eye" class="w-4 h-4 text-sun"></i> Detail
@@ -2025,7 +2119,7 @@
                     <span class="px-3.5 py-1 rounded-full text-xs font-extrabold border-2 border-navy ${comp.featured ? 'bg-sun text-navy' : 'bg-mint text-navy'}">
                       ${comp.award}
                     </span>
-                    <span class="text-xs font-bold ${comp.featured ? 'text-cream/80' : 'text-navy/65'}">
+                    <span class="text-xs font-bold ${comp.featured ? 'text-cream/85' : 'text-navy/75'}">
                       ${comp.period}
                     </span>
                   </div>
@@ -2035,14 +2129,14 @@
                     ${t('workPrefix')} ${comp.workTitle}
                   </p>
 
-                  <p class="text-sm sm:text-base mt-4 leading-relaxed ${comp.featured ? 'text-cream/85' : 'text-navy/80'}">
+                  <p class="text-sm sm:text-base mt-4 leading-relaxed ${comp.featured ? 'text-cream/90' : 'text-navy/85'}">
                     ${comp.description}
                   </p>
 
                   <!-- Deliverables -->
                   <div class="flex flex-wrap gap-2 mt-5">
                     ${comp.deliverables.map((item) => `
-                      <span class="px-3.5 py-1 rounded-full text-xs font-bold ${comp.featured ? 'bg-white/10 text-cream border border-white/25' : 'bg-cream text-navy border border-navy/30'}">
+                      <span class="px-3.5 py-1 rounded-full text-xs font-bold ${comp.featured ? 'bg-white/15 text-cream border border-white/25' : 'bg-cream text-navy border border-navy/30'}">
                         ${item}
                       </span>
                     `).join('')}
@@ -2050,11 +2144,11 @@
                 </div>
 
                 <!-- CTA Buttons -->
-                <div class="flex flex-wrap gap-3 mt-7 pt-5 border-t-2 border-dashed ${comp.featured ? 'border-white/20' : 'border-beige-dark'}">
+                <div class="flex flex-wrap gap-3 mt-7 pt-5 border-t-2 border-dashed ${comp.featured ? 'border-white/25' : 'border-beige-dark'}">
                   <button onclick="openCompetitionModal(${idx})" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold border-2 transition-all ${comp.featured ? 'bg-sun text-navy border-sun hover:bg-cream' : 'bg-navy text-cream border-navy hover:bg-navy-light'}">
                     <i data-lucide="eye" class="w-4 h-4"></i> ${t('viewWorkDetail')}
                   </button>
-                  <a href="https://figma.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold border-2 transition-all ${comp.featured ? 'bg-white/10 text-cream hover:bg-white/20 border-white/25' : 'bg-beige text-navy border-navy hover:bg-sun'}">
+                  <a href="https://figma.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold border-2 transition-all ${comp.featured ? 'bg-white/15 text-cream hover:bg-white/25 border-white/30' : 'bg-beige text-navy border-navy hover:bg-sun'}">
                     ${renderLinkIcon('figma')} ${t('figmaPrototype')}
                   </a>
                 </div>
@@ -2067,7 +2161,7 @@
           <div class="relative border-l-4 border-dashed border-navy/30 ml-3 sm:ml-6 space-y-8 pl-6 sm:pl-10">
             ${compList.map((comp, idx) => `
               <article class="reveal-on-scroll relative ${comp.featured ? 'bg-navy text-cream shadow-sticker-sun' : 'bg-white text-navy shadow-sticker'} border-2 border-navy rounded-[2rem] p-6 hover:-translate-y-1 transition-all" style="transition-delay: ${(idx % 3) * 80}ms;">
-                <span class="absolute -left-[37px] sm:-left-[53px] top-7 w-5 h-5 rounded-full ${comp.featured ? 'bg-sun' : 'bg-coral'} border-2 border-navy"></span>
+                <span class="absolute -left-[37px] sm:-left-[53px] top-7 w-5 h-5 rounded-full ${comp.featured ? 'bg-sun' : 'bg-sunset'} border-2 border-navy"></span>
                 <div class="flex flex-col md:flex-row gap-6 items-start">
                   <img
                     src="${comp.image}"
@@ -2082,21 +2176,21 @@
                     </div>
                     <h2 class="text-xl sm:text-2xl font-serif font-bold">${comp.title}</h2>
                     <p class="text-sm font-bold mt-1 ${comp.featured ? 'text-sun' : 'text-coral'}">${t('workPrefix')} ${comp.workTitle}</p>
-                    <p class="text-sm mt-2.5 leading-relaxed ${comp.featured ? 'text-cream/85' : 'text-navy/80'}">${comp.description}</p>
+                    <p class="text-sm mt-2.5 leading-relaxed ${comp.featured ? 'text-cream/90' : 'text-navy/85'}">${comp.description}</p>
 
                     <div class="flex flex-wrap gap-2 mt-4">
                       ${comp.deliverables.map((item) => `
-                        <span class="px-3 py-1 rounded-full text-xs font-bold ${comp.featured ? 'bg-white/10 text-cream border border-white/25' : 'bg-cream text-navy border border-navy/30'}">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold ${comp.featured ? 'bg-white/15 text-cream border border-white/25' : 'bg-cream text-navy border border-navy/30'}">
                           ${item}
                         </span>
                       `).join('')}
                     </div>
 
-                    <div class="flex flex-wrap gap-2.5 mt-5 pt-4 border-t-2 border-dashed ${comp.featured ? 'border-white/20' : 'border-beige-dark'}">
+                    <div class="flex flex-wrap gap-2.5 mt-5 pt-4 border-t-2 border-dashed ${comp.featured ? 'border-white/25' : 'border-beige-dark'}">
                       <button onclick="openCompetitionModal(${idx})" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition-all ${comp.featured ? 'bg-sun text-navy border-sun hover:bg-cream' : 'bg-navy text-cream border-navy hover:bg-navy-light'}">
                         <i data-lucide="eye" class="w-4 h-4"></i> ${t('viewWorkDetail')}
                       </button>
-                      <a href="https://figma.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition-all ${comp.featured ? 'bg-white/10 text-cream hover:bg-white/20 border-white/25' : 'bg-beige text-navy border-navy hover:bg-sun'}">
+                      <a href="https://figma.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition-all ${comp.featured ? 'bg-white/15 text-cream hover:bg-white/25 border-white/30' : 'bg-beige text-navy border-navy hover:bg-sun'}">
                         ${renderLinkIcon('figma')} ${t('figmaPrototype')}
                       </a>
                     </div>
@@ -2142,9 +2236,9 @@
         : PORTFOLIO_DATA.certificates.filter((c) => c.category === currentCertFilter);
 
       const groups = [
-        { key: 'training', title: 'Training & Competency Certification', icon: 'shield-check', color: 'bg-sun' },
-        { key: 'competition', title: 'Competition Certificates', icon: 'trophy', color: 'bg-coral' },
-        { key: 'organization', title: 'Organization & Committee Certificates', icon: 'award', color: 'bg-mint' }
+        { key: 'training', title: 'Training & Competency Certification', icon: 'shield-check', color: 'bg-sun text-navy' },
+        { key: 'competition', title: 'Competition Certificates', icon: 'trophy', color: 'bg-coral text-white' },
+        { key: 'organization', title: 'Organization & Committee Certificates', icon: 'award', color: 'bg-mint text-navy' }
       ];
 
       let html = '';
@@ -2156,7 +2250,7 @@
           <div>
             <div class="reveal-on-scroll flex items-center justify-between mb-6 pb-3 border-b-2 border-dashed border-navy/25">
               <h2 class="text-xl sm:text-2xl font-serif font-bold text-navy flex items-center gap-3">
-                <span class="w-10 h-10 rounded-2xl ${group.color} border-2 border-navy text-navy flex items-center justify-center shrink-0 shadow-sticker-sm">
+                <span class="w-10 h-10 rounded-2xl ${group.color} border-2 border-navy flex items-center justify-center shrink-0 shadow-sticker-sm">
                   <i data-lucide="${group.icon}" class="w-5 h-5"></i>
                 </span>
                 ${group.title}
@@ -2187,7 +2281,7 @@
                         <span class="inline-block px-2.5 py-0.5 rounded-full bg-cream border border-navy/25 text-[11px] font-extrabold text-navy mb-1.5">${cert.year}</span>
                         <h3 class="text-sm font-bold text-navy leading-snug">${cert.title}</h3>
                       </div>
-                      <p class="text-xs font-medium text-navy/70 mt-2">${cert.issuer}</p>
+                      <p class="text-xs font-medium text-navy/80 mt-2">${cert.issuer}</p>
                     </div>
                   </div>
                 `;
@@ -2288,15 +2382,15 @@
             <span class="px-3 py-1 rounded-full bg-beige text-navy text-xs font-bold">${project.period}</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-serif font-bold text-navy mt-2">${project.title}</h3>
-          <p class="text-sm font-semibold text-navy/70 mt-1">${project.role}</p>
-          <p class="text-sm sm:text-base text-navy/80 mt-4 leading-relaxed">${project.description}</p>
+          <p class="text-sm font-semibold text-coral mt-1">${project.role}</p>
+          <p class="text-sm sm:text-base text-navy/85 mt-4 leading-relaxed">${project.description}</p>
 
-          <div class="mt-5 bg-white border border-beige rounded-2xl p-5">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-navy/60 mb-3">${t('keyContributions')}</h4>
+          <div class="mt-5 bg-white border border-beige-dark rounded-2xl p-5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-coral mb-3">${t('keyContributions')}</h4>
             <ul class="space-y-2">
               ${project.highlights.map((h) => `
                 <li class="text-sm text-navy flex items-start gap-2.5">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0 mt-0.5"></i>
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-sunset shrink-0 mt-0.5"></i>
                   <span>${h}</span>
                 </li>
               `).join('')}
@@ -2338,7 +2432,7 @@
             <span class="px-3 py-1 rounded-full bg-beige text-navy text-xs font-bold">${org.period}</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-serif font-bold text-navy mt-2">${org.name}</h3>
-          <p class="text-sm sm:text-base text-navy/80 mt-4 leading-relaxed">${org.description}</p>
+          <p class="text-sm sm:text-base text-navy/85 mt-4 leading-relaxed">${org.description}</p>
         </div>
       `;
       showModal();
@@ -2441,10 +2535,10 @@
             <span class="px-3 py-1 rounded-full bg-beige text-navy text-xs font-bold">${comp.period}</span>
           </div>
           <h3 class="text-2xl font-serif font-bold text-navy mt-2">${comp.title}</h3>
-          <p class="text-sm font-bold text-navy/75 mt-1">${t('workPrefix')} ${comp.workTitle}</p>
-          <p class="text-sm sm:text-base text-navy/80 mt-4 leading-relaxed">${comp.description}</p>
+          <p class="text-sm font-bold text-coral mt-1">${t('workPrefix')} ${comp.workTitle}</p>
+          <p class="text-sm sm:text-base text-navy/85 mt-4 leading-relaxed">${comp.description}</p>
           <div class="flex flex-wrap gap-2 mt-5">
-            ${comp.deliverables.map((d) => `<span class="px-3 py-1 rounded-lg bg-white border border-beige text-navy text-xs font-semibold">${d}</span>`).join('')}
+            ${comp.deliverables.map((d) => `<span class="px-3 py-1 rounded-lg bg-white border border-beige-dark text-navy text-xs font-semibold">${d}</span>`).join('')}
           </div>
         </div>
       `;
@@ -2470,7 +2564,7 @@
         <div class="p-6 sm:p-7">
           <span class="px-3 py-1 rounded-full bg-beige text-navy text-xs font-bold">${cert.categoryTitle}</span>
           <h3 class="text-2xl font-serif font-bold text-navy mt-3">${cert.title}</h3>
-          <p class="text-sm text-navy/75 mt-1">${cert.issuer} • ${t('yearLabel')} ${cert.year}</p>
+          <p class="text-sm text-navy/80 mt-1">${cert.issuer} • ${t('yearLabel')} ${cert.year}</p>
         </div>
       `;
       showModal();
@@ -2494,6 +2588,235 @@
     function closeModalOnBackdrop(e) {
       if (e.target.id === 'detail-modal') {
         closeModal();
+      }
+    }
+
+    /**
+     * Coverflow Sertifikat di Halaman Home (otomatis bergeser + drag/swipe/panah,
+     * klik sertifikat tengah hanya membuka gambar tanpa detail teks apa pun)
+     */
+    function startHomeCertAutoplay() {
+      stopHomeCertAutoplay();
+      homeCertAutoplayTimer = setInterval(() => {
+        const certModal = document.getElementById('cert-image-modal');
+        const isModalOpen = certModal && !certModal.classList.contains('hidden');
+        if (currentPage === 'home' && !homeCertPaused && !isModalOpen) {
+          moveHomeCert(1, false);
+        }
+      }, 3000);
+    }
+
+    function stopHomeCertAutoplay() {
+      if (homeCertAutoplayTimer) {
+        clearInterval(homeCertAutoplayTimer);
+        homeCertAutoplayTimer = null;
+      }
+    }
+
+    function initHomeCertCoverflow() {
+      const stage = document.getElementById('home-cert-stage');
+      if (!stage) return;
+
+      const certs = PORTFOLIO_DATA.certificates;
+      stage.innerHTML = certs.map((cert, idx) => `
+        <div
+          data-cert-card="${idx}"
+          onclick="handleHomeCertClick(${idx})"
+          class="cert-coverflow-card rounded-2xl overflow-hidden bg-white border-2 border-navy select-none"
+        >
+          <img
+            src="${cert.image}"
+            alt="${cert.title}"
+            draggable="false"
+            onerror="this.onerror=null; this.src='${getImageFallbackUrl(cert.image, 700, 490)}'"
+            class="w-full h-full object-cover pointer-events-none"
+          />
+        </div>
+      `).join('');
+
+      let isPointerDown = false;
+      let startX = 0;
+
+      const onDragStart = (clientX) => {
+        isPointerDown = true;
+        homeCertPaused = true;
+        homeCertPointerMoved = false;
+        startX = clientX;
+      };
+
+      const onDragMove = (clientX) => {
+        if (!isPointerDown) return;
+        const deltaX = clientX - startX;
+        if (Math.abs(deltaX) > 10) {
+          homeCertPointerMoved = true;
+        }
+        if (Math.abs(deltaX) > 55) {
+          moveHomeCert(deltaX < 0 ? 1 : -1);
+          startX = clientX;
+        }
+      };
+
+      const onDragEnd = () => {
+        if (isPointerDown) {
+          isPointerDown = false;
+          homeCertPaused = false;
+        }
+      };
+
+      stage.addEventListener('mouseenter', () => { homeCertPaused = true; });
+      stage.addEventListener('mouseleave', () => {
+        if (!isPointerDown) homeCertPaused = false;
+      });
+
+      stage.addEventListener('mousedown', (e) => onDragStart(e.clientX));
+      window.addEventListener('mousemove', (e) => onDragMove(e.clientX));
+      window.addEventListener('mouseup', onDragEnd);
+
+      stage.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) onDragStart(e.touches[0].clientX);
+      }, { passive: true });
+      stage.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) onDragMove(e.touches[0].clientX);
+      }, { passive: true });
+      stage.addEventListener('touchend', onDragEnd, { passive: true });
+
+      updateHomeCertCoverflow();
+      startHomeCertAutoplay();
+    }
+
+    function updateHomeCertCoverflow() {
+      const stage = document.getElementById('home-cert-stage');
+      if (!stage) return;
+
+      const certs = PORTFOLIO_DATA.certificates;
+      const total = certs.length;
+      const cards = stage.querySelectorAll('[data-cert-card]');
+
+      cards.forEach((card) => {
+        const idx = Number(card.dataset.certCard);
+        let diff = idx - homeCertIndex;
+        if (diff > total / 2) diff -= total;
+        if (diff < -total / 2) diff += total;
+
+        const absDiff = Math.abs(diff);
+        const sign = Math.sign(diff);
+
+        let txPercent = 0;
+        let scale = 1;
+        let opacity = 1;
+        let zIndex = 30;
+        let shadow = '0 18px 38px -10px rgba(161, 70, 70, 0.30)';
+
+        if (absDiff === 0) {
+          txPercent = 0;
+          scale = 1;
+          opacity = 1;
+          zIndex = 30;
+          card.style.cursor = 'zoom-in';
+          card.style.pointerEvents = 'auto';
+        } else if (absDiff === 1) {
+          txPercent = sign * 52;
+          scale = 0.84;
+          opacity = 0.92;
+          zIndex = 20;
+          shadow = '0 12px 26px -8px rgba(161, 70, 70, 0.22)';
+          card.style.cursor = 'pointer';
+          card.style.pointerEvents = 'auto';
+        } else if (absDiff === 2) {
+          txPercent = sign * 86;
+          scale = 0.7;
+          opacity = 0.62;
+          zIndex = 12;
+          shadow = '0 8px 18px -6px rgba(161, 70, 70, 0.16)';
+          card.style.cursor = 'pointer';
+          card.style.pointerEvents = 'auto';
+        } else if (absDiff === 3) {
+          txPercent = sign * 110;
+          scale = 0.58;
+          opacity = 0.28;
+          zIndex = 6;
+          shadow = 'none';
+          card.style.cursor = 'pointer';
+          card.style.pointerEvents = 'auto';
+        } else {
+          txPercent = sign * 125;
+          scale = 0.48;
+          opacity = 0;
+          zIndex = 1;
+          shadow = 'none';
+          card.style.pointerEvents = 'none';
+        }
+
+        card.style.transform = `translate(-50%, -50%) translateX(${txPercent}%) scale(${scale})`;
+        card.style.opacity = String(opacity);
+        card.style.zIndex = String(zIndex);
+        card.style.boxShadow = shadow;
+      });
+
+      const counterEl = document.getElementById('home-cert-counter');
+      const labelEl = document.getElementById('home-cert-label');
+      const progressEl = document.getElementById('home-cert-progress');
+
+      const currentFormatted = String(homeCertIndex + 1).padStart(2, '0');
+      const totalFormatted = String(total).padStart(2, '0');
+      if (counterEl) counterEl.textContent = `${currentFormatted} / ${totalFormatted}`;
+      if (labelEl) labelEl.textContent = certs[homeCertIndex]?.title || '';
+      if (progressEl) progressEl.style.width = `${((homeCertIndex + 1) / total) * 100}%`;
+    }
+
+    function moveHomeCert(delta, resetTimer = true) {
+      const total = PORTFOLIO_DATA.certificates.length;
+      homeCertIndex = (homeCertIndex + delta + total) % total;
+      updateHomeCertCoverflow();
+      if (resetTimer) {
+        startHomeCertAutoplay();
+      }
+    }
+
+    function handleHomeCertClick(index) {
+      if (homeCertPointerMoved) {
+        homeCertPointerMoved = false;
+        return;
+      }
+      if (index === homeCertIndex) {
+        openHomeCertImageModal(index);
+      } else {
+        homeCertIndex = index;
+        updateHomeCertCoverflow();
+        startHomeCertAutoplay();
+      }
+    }
+
+    function openHomeCertImageModal(index) {
+      const cert = PORTFOLIO_DATA.certificates[index];
+      const modal = document.getElementById('cert-image-modal');
+      const img = document.getElementById('cert-image-modal-img');
+      if (!cert || !modal || !img) return;
+
+      img.onerror = function () {
+        this.onerror = null;
+        this.src = getImageFallbackUrl(cert.image, 1000, 700);
+      };
+      img.src = cert.image;
+      img.alt = cert.title;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      refreshIcons();
+    }
+
+    function closeCertImageModal() {
+      const modal = document.getElementById('cert-image-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeCertImageModalOnBackdrop(e) {
+      if (e.target.id === 'cert-image-modal') {
+        closeCertImageModal();
       }
     }
 
@@ -2688,7 +3011,7 @@
 
       const renderItem = (tool) => `
         <div class="flex items-center gap-3 bg-white border-2 border-navy rounded-2xl px-5 py-3 shadow-sticker-sm shrink-0 hover:-translate-y-1 transition-transform">
-          <img src="${tool.logo}" alt="${tool.name}" onerror="this.src='https://placehold.co/40x40/0B2545/FAF6F0?text=${encodeURIComponent(tool.name.slice(0,2))}'" class="w-8 h-8 object-contain pointer-events-none" />
+          <img src="${tool.logo}" alt="${tool.name}" onerror="this.src='https://placehold.co/40x40/A14646/FFF8EE?text=${encodeURIComponent(tool.name.slice(0,2))}'" class="w-8 h-8 object-contain pointer-events-none" />
           <span class="text-sm font-extrabold text-navy whitespace-nowrap">${tool.name}</span>
         </div>
       `;
@@ -2738,6 +3061,7 @@
       renderOrganizations();
       renderCompetitions();
       renderCertificates();
+      initHomeCertCoverflow();
       initToolsMarquee();
       navigateTo('home');
       initScrollReveal();
@@ -2747,6 +3071,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeModal();
+        closeCertImageModal();
         const langMenu = document.getElementById('lang-menu');
         if (langMenu) langMenu.classList.add('hidden');
       }
