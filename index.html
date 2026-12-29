@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kartika Tri Juliana (Tika) — QA Engineer, UI/UX Designer & Event Management</title>
+  <title>Portfolio Kartika Tri Juliana (Tika)</title>
 
   <!-- Google Fonts: Plus Jakarta Sans (ramah), Fraunces (editorial ceria), & Caveat (tulisan tangan personal) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -294,12 +294,15 @@
                   UI/UX Designer
                 </span>
                 <span class="px-4 py-2 rounded-2xl bg-beige text-navy border-2 border-navy text-xs sm:text-sm font-bold shadow-sticker-sm -rotate-1 hover:rotate-0 transition-transform">
+                  ERP & Business Analyst
+                </span>
+                <span class="px-4 py-2 rounded-2xl bg-navy text-cream border-2 border-navy text-xs sm:text-sm font-bold shadow-sticker-sm -rotate-1 hover:rotate-0 transition-transform">
                   Event Management
                 </span>
               </div>
 
               <p data-i18n-html="heroBio" class="text-navy/85 text-base sm:text-lg leading-relaxed max-w-2xl bg-white/70 backdrop-blur-sm p-5 rounded-3xl border-2 border-beige-dark">
-                Mahasiswi <strong>D4 Sistem Informasi Bisnis</strong> di Politeknik Negeri Malang yang senang berburu <em>bug</em> lewat <strong>Manual & Automation QA</strong>, merancang tampilan aplikasi yang nyaman digunakan, serta mengatur jalannya acara dan organisasi dengan rapi dan penuh semangat!
+                Mahasiswi <strong>D4 Sistem Informasi Bisnis</strong> di Politeknik Negeri Malang yang suka menjelajah <strong>Teknologi dan Analisa Bisnis yang berjalan ditengah Era Digitalisasi</strong> serta mengatur jalannya acara dan organisasi dengan rapi dan penuh semangat!
               </p>
 
               <!-- Hero CTA Buttons -->
@@ -357,7 +360,7 @@
           <!-- Cheerful Bento Metrics Strip -->
           <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 mt-16 md:mt-20">
             <div class="reveal-on-scroll bg-navy text-cream p-6 rounded-3xl border-2 border-navy shadow-sticker-beige hover:-translate-y-1 transition-transform" style="transition-delay: 0ms;">
-              <p class="text-3xl sm:text-4xl font-serif font-bold text-sun">9+</p>
+              <p class="text-3xl sm:text-4xl font-serif font-bold text-sun">10+</p>
               <p class="text-xs sm:text-sm font-semibold text-cream/90 mt-2">QA, UI/UX & Dev Projects</p>
             </div>
             <div class="reveal-on-scroll bg-white p-6 rounded-3xl border-2 border-navy shadow-sticker-sm hover:-translate-y-1 transition-transform" style="transition-delay: 80ms;">
@@ -434,6 +437,9 @@
           <div class="reveal-on-scroll text-center max-w-2xl mx-auto mb-10">
             <span data-i18n="homeCertEyebrow" class="font-hand text-3xl sm:text-4xl font-bold text-coral">My Verified Credentials</span>
             <h2 data-i18n="homeCertTitle" class="text-4xl sm:text-5xl font-serif font-bold text-navy mt-1">Sertifikasi</h2>
+            <p data-i18n="homeCertDesc" class="text-sm sm:text-base text-navy/75 mt-3">
+              Sertifikat kompetensi, kompetisi, dan organisasi. Seret, geser, atau pakai panah; klik sertifikat tengah untuk memperbesar.
+            </p>
           </div>
 
           <!-- Area Coverflow + Tombol Panah Kiri/Kanan (Stay tanpa efek) -->
@@ -561,13 +567,16 @@
         <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
           <div class="flex flex-wrap gap-2 bg-white p-2 rounded-full border-2 border-navy shadow-sticker-sm">
             <button onclick="filterProjects('all')" data-project-filter="all" class="project-filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all bg-navy text-cream">
-              All Projects (9)
+              All Projects (10)
             </button>
             <button onclick="filterProjects('magang')" data-project-filter="magang" data-i18n="filterInternship" class="project-filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all text-navy hover:bg-beige">
               Pengalaman Magang (2)
             </button>
             <button onclick="filterProjects('qa')" data-project-filter="qa" class="project-filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all text-navy hover:bg-beige">
               Manual & Automation QA (2)
+            </button>
+            <button onclick="filterProjects('erp-ba')" data-project-filter="erp-ba" class="project-filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all text-navy hover:bg-beige">
+              ERP & Business Analyst (1)
             </button>
             <button onclick="filterProjects('uiux-dev')" data-project-filter="uiux-dev" class="project-filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all text-navy hover:bg-beige">
               UI/UX & Development (5)
@@ -1026,6 +1035,29 @@
           ]
         },
 
+        // --- Kategori: ERP & Business Analyst ---
+        {
+          id: 'odoo-erp-jago',
+          category: 'erp-ba',
+          categoryLabel: 'ERP & Business Analyst',
+          title: 'Odoo ERP Implementation — Ayam Geprek Jago (MSME)',
+          period: 'Sep – Nov 2025',
+          role: 'ERP Implementer & System Analyst (Team of 3)',
+          description: 'Mengimplementasikan sistem ERP Odoo secara tim (3 orang) untuk UMKM Ayam Geprek Jago, mencakup penggalian kebutuhan bisnis berbasis analisis PIECES, implementasi modul operasional dengan metode Waterfall SDLC, serta pelaksanaan User Acceptance Testing (UAT).',
+          highlights: [
+            'Menggali kebutuhan melalui wawancara dengan pemilik serta divisi produksi, akuntansi, HR, dan pemasaran yang dianalisis menggunakan framework PIECES',
+            'Mengimplementasikan modul Odoo Inventory, Purchase, Manufacturing, POS, dan Website secara tim mengikuti metode Waterfall SDLC',
+            'Melaksanakan User Acceptance Testing (UAT) bersama pemilik dan perwakilan divisi, diikuti penyesuaian hak akses (access-rights) dan tata letak laporan'
+          ],
+          tags: ['Odoo ERP', 'PIECES Framework', 'Waterfall SDLC', 'UAT', 'POS & Inventory'],
+          image: 'images/project-odoo-jago.png',
+          images: [
+            'images/project-odoo-jago.png',
+            'images/project-odoo-jago-2.png'
+          ],
+          links: []
+        },
+
         // --- Kategori: UI/UX Design & Full Stack Development (Terbaru ke Terlama) ---
         {
           id: 'edutrace',
@@ -1450,6 +1482,8 @@
         groupQaSub: 'Pengujian kualitas fungsional, skrip otomasi, serta evaluasi usability sistem.',
         groupUiuxTitle: 'UI/UX Design & Full Stack Development',
         groupUiuxSub: 'Perancangan antarmuka, prototipe interaktif, serta pengembangan aplikasi web dan mobile.',
+        groupErpTitle: 'ERP & Business Analyst',
+        groupErpSub: 'Analisis kebutuhan bisnis, implementasi sistem ERP, serta evaluasi proses operasional.',
         projectCountSuffix: 'Proyek',
         keyContributions: 'Kontribusi Utama',
         orgBannerDesc: 'Pengalaman kepemimpinan, supervisi, kesekretariatan, humas, serta manajemen acara dalam berbagai program kerja dan kepanitiaan kampus.',
@@ -1504,6 +1538,8 @@
         groupQaSub: 'Functional quality testing, automation scripts, and system usability evaluation.',
         groupUiuxTitle: 'UI/UX Design & Full Stack Development',
         groupUiuxSub: 'Interface design, interactive prototyping, and web & mobile app development.',
+        groupErpTitle: 'ERP & Business Analyst',
+        groupErpSub: 'Business requirements analysis, ERP system implementation, and operational process evaluation.',
         projectCountSuffix: 'Projects',
         keyContributions: 'Key Contributions',
         orgBannerDesc: 'Leadership, supervision, secretariat, public relations, and event management experiences across campus programs and committees.',
@@ -1615,6 +1651,15 @@
             'Combined UI/UX Design with a Knowledge-Based System (KBS)',
             'Integrated APIs into the system to track study habit risks',
             'Delivered KBS-driven solutions and tailored study technique recommendations'
+          ]
+        },
+        'odoo-erp-jago': {
+          categoryLabel: 'ERP & Business Analyst',
+          description: 'Implemented Odoo ERP as a team of 3 for Ayam Geprek Jago (MSME), covering requirements gathering analyzed with the PIECES framework, core business module implementation following the Waterfall SDLC, and User Acceptance Testing (UAT).',
+          highlights: [
+            'Gathered requirements through interviews with the owner and the production, accounting, HR and marketing functions, analyzed with the PIECES framework',
+            'Implemented Odoo Inventory, Purchase, Manufacturing, POS and Website modules as a team, following the Waterfall SDLC',
+            'Ran User Acceptance Testing (UAT) with the owner and division representatives, followed by access-rights and report layout adjustments'
           ]
         }
       },
@@ -1844,7 +1889,8 @@
       const groups = [
         { key: 'magang', title: t('groupMagangTitle'), badge: 'bg-coral', badgeText: 'text-navy', subtitle: t('groupMagangSub') },
         { key: 'qa', title: t('groupQaTitle'), badge: 'bg-sun', badgeText: 'text-navy', subtitle: t('groupQaSub') },
-        { key: 'uiux-dev', title: t('groupUiuxTitle'), badge: 'bg-mint', badgeText: 'text-navy', subtitle: t('groupUiuxSub') }
+        { key: 'uiux-dev', title: t('groupUiuxTitle'), badge: 'bg-mint', badgeText: 'text-navy', subtitle: t('groupUiuxSub') },
+        { key: 'erp-ba', title: t('groupErpTitle'), badge: 'bg-beige', badgeText: 'text-navy', subtitle: t('groupErpSub') }
       ];
 
       let html = '';
